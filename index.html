@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PIIE MSC Summit 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Space / tech fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #02040a;
+      --bg-panel: #050710;
+      --accent: #1de9b6;
+      --accent-soft: #0b8f71;
+      --accent-muted: rgba(29, 233, 182, 0.16);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2933;
+      --radius-lg: 22px;
+      --radius-xl: 30px;
+      --shadow-soft: 0 26px 70px rgba(0, 0, 0, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #0b1220 0, #02040a 55%),
+        radial-gradient(circle at bottom, #021310 0, #000000 55%);
+      color: var(--text-main);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 28px 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* star overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -40px;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.22) 0, transparent 55%),
+        radial-gradient(circle at 80% 10%, rgba(186, 255, 223, 0.2) 0, transparent 55%),
+        radial-gradient(circle at 50% 90%, rgba(148, 255, 214, 0.2) 0, transparent 55%);
+      opacity: 0.16;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 0;
+    }
+.logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: rgba(10, 20, 30, 0.8);
+  border: 1px solid rgba(29, 233, 182, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(29, 233, 182, 0.3);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.logo-main {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -1px;
+  margin-bottom: -2px;
+}
+
+.logo-sub {
+  font-size: 9px;
+  font-weight: 600;
+  color: #1de9b6;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+    .shell {
+      max-width: 1180px;
+      width: 100%;
+      background: radial-gradient(circle at top left, #07171a 0, #050710 45%, #02040a 100%);
+      border-radius: 34px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* NAVBAR ---------------------------------------------------- */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 36px 14px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.75);
+      background: radial-gradient(circle at top, rgba(13, 148, 136, 0.32), transparent 55%);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+.logo-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: radial-gradient(circle at 30% 20%, rgba(45, 212, 191, 0.25), #020617);
+  box-shadow: 0 0 18px rgba(29, 233, 182, 0.35);
+}
+
+.logo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+    .nav-title {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: #f9fafb;
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* HERO ------------------------------------------------------ */
+    #home {
+      padding: 30px 36px 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .hero-left {
+      padding-right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #e5e7eb;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(45, 212, 191, 0.9);
+    }
+
+    .hero-title {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 32px;
+      line-height: 1.1;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .hero-title span.highlight {
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 460px;
+      line-height: 1.6;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .meta-item {
+      border-left: 1px solid rgba(55, 65, 81, 0.9);
+      padding-left: 12px;
+    }
+
+    .meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 10px;
+      margin-bottom: 2px;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    .meta-value {
+      color: #e5e7eb;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #6ee7b7);
+      color: #020617;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 18px 40px rgba(45, 212, 191, 0.45);
+      white-space: nowrap;
+    }
+
+    .btn-primary span.arrow {
+      font-size: 15px;
+      transform: translateY(1px);
+    }
+
+    .cta-caption {
+      font-size: 11px;
+      color: var(--text-muted);
+      max-width: 230px;
+    }
+
+    .steps-block {
+      margin-top: 20px;
+    }
+
+    .steps-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(209, 213, 219, 0.94);
+      margin-bottom: 10px;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .step-card {
+      border-radius: 16px;
+      border: 1px solid rgba(39, 56, 84, 0.9);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), #020617);
+      padding: 10px 11px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      backdrop-filter: blur(12px);
+    }
+
+    .step-chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      margin-bottom: 2px;
+      color: #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* HERO RIGHT (ASTRONAUT) ----------------------------------- */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .hero-panel {
+      width: 100%;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at top, rgba(6, 182, 212, 0.18), transparent 58%),
+        radial-gradient(circle at bottom, rgba(16, 185, 129, 0.2), transparent 60%),
+        linear-gradient(155deg, #020617, #02040a);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .hero-panel-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .panel-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      backdrop-filter: blur(10px);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .panel-main {
+      text-align: center;
+      padding: 14px 4px 6px;
+    }
+
+    .panel-main-title {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      color: rgba(209, 213, 219, 0.96);
+    }
+
+    .astronaut-wrapper {
+      margin-top: 14px;
+      height: 170px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      overflow: hidden;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 1),
+        0 0 80px rgba(45, 212, 191, 0.35);
+      background: radial-gradient(circle at top, #0f172a, #020617);
+    }
+
+    .astronaut-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.9) contrast(1.05);
+    }
+
+    .panel-footer {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .panel-footer-item span.label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 9px;
+      margin-bottom: 3px;
+      color: rgba(148, 163, 184, 0.9);
+    }
+
+    .panel-footer-item span.value {
+      color: #e5e7eb;
+    }
+
+    /* GENERAL SECTIONS ------------------------------------------ */
+    .section-block {
+      padding: 26px 36px 30px;
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.7), #020617);
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #e5e7eb;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* REGISTRATION FORM ----------------------------------------- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      font-size: 12px;
+      outline: none;
+    }
+
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .field-row > div {
+      flex: 1 1 180px;
+    }
+
+    .card-outline {
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), #020617);
+      padding: 14px 14px 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-heading {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: rgba(209, 213, 219, 0.98);
+      margin-bottom: 8px;
+    }
+
+    .radio-line,
+    .checkbox-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .radio-line span.label-text,
+    .checkbox-line span.label-text {
+      flex: 1 1 auto;
+    }
+
+    .price-tag {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .qty-input {
+      width: 70px;
+    }
+
+    .summary-box {
+      border-radius: 16px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.98));
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .summary-total {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(55, 65, 81, 0.9);
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .status {
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .status.success {
+      color: #4ade80;
+    }
+
+    .status.error {
+      color: #fecaca;
+    }
+
+    /* MERCH + CONTACT ------------------------------------------- */
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .merch-card {
+      border-radius: 16px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), #020617);
+      padding: 12px 12px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .merch-title {
+      font-weight: 600;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .contact-list {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .member-schools {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .member-schools ul {
+      margin-top: 4px;
+      padding-left: 18px;
+    }
+
+    /* RESPONSIVE ------------------------------------------------ */
+    @media (max-width: 960px) {
+      #home {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 26px 22px 24px;
+      }
+      .hero-left {
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 16px 10px;
+      }
+      .nav {
+        padding: 14px 16px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .nav-links {
+        gap: 14px;
+        font-size: 11px;
+        flex-wrap: wrap;
+      }
+      .hero-title {
+        font-size: 26px;
+      }
+      .meta-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .steps-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .merch-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-left">
+ <div class="logo-box">
+  <div class="logo-main">PIIE</div>
+  <div class="logo-sub">MSC</div>
+</div>
+  <div class="nav-title">PIIE · MSC SUMMIT</div>
+</div>
+      <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#registration">Registration</a>
+        <a href="#merch">Merch</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO / HOME -->
+    <section id="home">
+      <div class="hero-left">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Mindanao Student Council Summit · 2026</span>
+        </div>
+
+        <h1 class="hero-title">
+          Taking <span class="highlight">Industrial Engineering</span><br />
+          Leaders To The Next Frontier
+        </h1>
+
+        <p class="hero-subtitle">
+          The Philippine Institute of Industrial Engineering – Mindanao Student Council Summit 2026 unites IE students, councils, and organizations across the region for a high-impact convergence of leadership, innovation, and collaboration.
+        </p>
+
+        <div class="meta-row">
+          <div class="meta-item">
+            <div class="meta-label">Year</div>
+            <div class="meta-value">2026</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Region</div>
+            <div class="meta-value">Mindanao · Philippines</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Delegates</div>
+            <div class="meta-value">Industrial Engineering students &amp; councils</div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a href="#registration" class="btn-primary">
+            <span>Register for the Summit</span>
+            <span class="arrow">↗</span>
+          </a>
+          <p class="cta-caption">
+            Limited slots for participating schools and councils. Reserve your delegation early.
+          </p>
+        </div>
+
+        <div class="steps-block">
+          <div class="steps-label">How to join</div>
+          <div class="steps-row">
+            <div class="step-card">
+              <div class="step-chip">01</div>
+              <div class="step-title">Submit registration form</div>
+              <div>Provide council and delegate details through the official online form.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-chip">02</div>
+              <div class="step-title">Select package &amp; merch</div>
+              <div>Choose between summit + membership packages and optional official merchandise.</div>
+            </div>
+            <div class="step-card">
+              <div class="step-chip">03</div>
+              <div class="step-title">Confirm payment</div>
+              <div>Follow the issued payment instructions to finalize and verify your slot.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: astronaut panel -->
+      <aside class="hero-right">
+        <div class="hero-panel">
+          <div class="hero-panel-inner">
+            <div>
+              <div class="panel-header">
+                <div class="panel-tag">Summit Preview</div>
+                <div>Philippine Institute of Industrial Engineering</div>
+              </div>
+              <div class="panel-main">
+                <div class="panel-main-title">
+                  Mindanao Student Council · 2026
+                </div>
+                <div class="astronaut-wrapper">
+                  <!-- You can replace this URL with any astronaut image you prefer -->
+                  <img src="https://images.pexels.com/photos/23769/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1200" alt="Astronaut" />
+                </div>
+              </div>
+            </div>
+            <div class="panel-footer">
+              <div class="panel-footer-item">
+                <span class="label">Tracks</span>
+                <span class="value">Leadership · Innovation · Community Impact</span>
+              </div>
+              <div class="panel-footer-item">
+                <span class="label">Participants</span>
+                <span class="value">IE councils, org officers, student leaders</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-block">
+      <h2 class="section-title">About Us</h2>
+      <p class="section-subtitle">
+        The Philippine Institute of Industrial Engineers – Mindanao Student Chapter (PIIE-MSC) is a student-led organization committed to empowering future Industrial Engineers across Mindanao. We provide platforms for leadership, collaboration, and excellence through events, training, and regional initiatives. Our mission is to strengthen the IE community by connecting students, chapters, and industry partners.
+      </p>
+
+    
+
+    <!-- REGISTRATION -->
+    <section id="registration" class="section-block">
+      <h2 class="section-title">Registration</h2>
+      <p class="section-subtitle">
+        Complete the form below to register for the summit and, if applicable, become an official member of the Philippine Institute of Industrial Engineers – Mindanao Student Council. Your total fee will be computed automatically based on your selected package and merchandise.
+      </p>
+
+      <form id="regForm">
+        <!-- PERSONAL INFO -->
+        <div class="card-outline">
+          <div class="card-heading">Delegate Information</div>
+          <div class="form-grid">
+            <div>
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" required />
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div>
+              <label for="school">School / University</label>
+              <select id="school" name="school" required>
+                <option value="">-- Select school --</option>
+                <option value="WMSU">WMSU</option>
+                <option value="XU">XU</option>
+                <option value="LDCU">LDCU</option>
+                <option value="PSUC">PSUC</option>
+                <option value="NDDU">NDDU</option>
+                <option value="LPU">LPU</option>
+                <option value="UST">UST</option>
+                <option value="MATS">MATS</option>
+                <option value="MCM">MCM</option>
+                <option value="USM">USM</option>
+                <option value="ADDU">ADDU</option>
+                <option value="Other">Other (not listed)</option>
+              </select>
+            </div>
+            <div>
+              <label for="otherSchool">If Other, please specify</label>
+              <input type="text" id="otherSchool" name="otherSchool" placeholder="Only if your school is not in the list" />
+            </div>
+            <div>
+              <label for="yearLevel">Year Level</label>
+              <input type="text" id="yearLevel" name="yearLevel" placeholder="e.g. 3rd Year" />
+            </div>
+            <div>
+              <label for="contactNumber">Contact Number</label>
+              <input type="text" id="contactNumber" name="contactNumber" required />
+            </div>
+            <div>
+              <label for="fbLink">Facebook Profile Link</label>
+              <input type="text" id="fbLink" name="fbLink" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PACKAGE -->
+        <div class="card-outline">
+          <div class="card-heading">Summit & Membership Package</div>
+          <div class="radio-line">
+            <span class="label-text">
+              <label>
+                <input type="radio" name="package" value="Full Package – 2000" data-price="2000" required />
+                Full Package – Registration + Membership Fee
+              </label>
+            </span>
+            <span class="price-tag">₱2,000</span>
+          </div>
+          <div class="radio-line">
+            <span class="label-text">
+              <label>
+                <input type="radio" name="package" value="Membership Only – 199" data-price="199" />
+                Membership Fee Only (no summit attendance)
+              </label>
+            </span>
+            <span class="price-tag">₱199</span>
+          </div>
+        </div>
+
+        <!-- ADD-ONS -->
+        <div class="card-outline">
+          <div class="card-heading">Merchandise Add-ons (Optional)</div>
+          <p class="section-subtitle" style="margin-bottom:8px;font-size:11px;">
+            Enter quantity for each item you wish to avail. Put 0 if none.
+          </p>
+
+          <div class="field-row">
+            <div class="checkbox-line">
+              <span class="label-text">Sticker</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Sticker" data-price="25" />
+              <span class="price-tag">₱25</span>
+            </div>
+            <div class="checkbox-line">
+              <span class="label-text">Basic PIIE-MSC Shirt (S–XXXL)</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Basic Shirt" data-price="199" />
+              <span class="price-tag">₱199</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="checkbox-line">
+              <span class="label-text">Cap</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Cap" data-price="199" />
+              <span class="price-tag">₱199</span>
+            </div>
+            <div class="checkbox-line">
+              <span class="label-text">Customized PIIE-MSC Shirt (S–XXXL)</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Customized Shirt" data-price="299" />
+              <span class="price-tag">₱299</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="checkbox-line">
+              <span class="label-text">Premium PIIE-MSC Shirt (S–XXXL)</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Premium Shirt" data-price="399" />
+              <span class="price-tag">₱399</span>
+            </div>
+            <div class="checkbox-line">
+              <span class="label-text">Handheld Fan</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Handheld Fan" data-price="80" />
+              <span class="price-tag">₱80</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="checkbox-line">
+              <span class="label-text">Hoodie (S–XXXL)</span>
+              <input type="number" min="0" value="0" class="qty-input addon-qty" data-label="Hoodie" data-price="599" />
+              <span class="price-tag">₱599</span>
+            </div>
+          </div>
+
+          <label for="sizeNotes">Sizes / Notes for shirts & hoodie</label>
+          <textarea id="sizeNotes" name="sizeNotes" placeholder="Example: 2 Basic Shirts - L, 1 Premium - XL, 1 Hoodie - M"></textarea>
+        </div>
+
+               <!-- PAYMENT -->
+        <div class="card-outline">
+          <div class="card-heading">Payment</div>
+
+          <div class="field-row">
+            <div class="radio-line">
+              <span class="label-text">
+                <label>
+                  <input type="radio" name="paymentMethod" value="Bank Transfer (GoTyme)" required />
+                  Bank Transfer (GoTyme)
+                </label>
+              </span>
+            </div>
+            <div class="radio-line">
+              <span class="label-text">
+                <label>
+                  <input type="radio" name="paymentMethod" value="GCash" />
+                  GCash
+                </label>
+              </span>
+            </div>
+            <div class="radio-line">
+              <span class="label-text">
+                <label>
+                  <input type="radio" name="paymentMethod" value="On-site Payment" />
+                  On-site Payment
+                </label>
+              </span>
+            </div>
+          </div>
+
+          <div class="summary-box" id="paymentInstructions">
+            <strong>Payment Instructions:</strong><br />
+            Please select a payment method to see specific instructions.
+          </div>
+
+          <!-- Proof of Payment Upload (hidden unless Bank / GCash) -->
+          <div class="field-row" id="proofContainer" style="margin-top:10px; display:none;">
+            <div style="flex:1 1 100%;">
+              <label for="proofFile">Upload Proof of Payment (Bank / GCash)</label>
+              <input type="file" id="proofFile" name="proofFile" accept="image/*,application/pdf" />
+              <small style="font-size:11px;color:#9ca3af;">
+                Required for Bank Transfer &amp; GCash. You may skip this if you selected On-site Payment.
+              </small>
+            </div>
+          </div>
+        </div>
+
+
+          <div class="summary-box" id="paymentInstructions">
+  <strong>Payment Instructions:</strong><br />
+  Please select a payment method to see specific instructions.
+</div>
+
+<!-- Proof of Payment Upload (hidden unless Bank / GCash) -->
+<div class="field-row" id="proofContainer" style="margin-top:10px; display:none;">
+  <div style="flex:1 1 100%;">
+    <label for="proofFile">Upload Proof of Payment (Bank / GCash)</label>
+    <input type="file" id="proofFile" name="proofFile" accept="image/*,application/pdf" />
+    <small style="font-size:11px;color:#9ca3af;">
+      Required for Bank Transfer &amp; GCash. You may skip this if you selected On-site Payment.
+    </small>
+  </div>
+</div>
+
+        </div> <!-- end of card-outline (Payment) -->
+
+
+        <!-- SUMMARY & SUBMIT -->
+        <div class="card-outline">
+          <div class="card-heading">Summary</div>
+          <div class="summary-box" id="priceSummary">
+            <div class="summary-line">
+              <span>Base Package</span>
+              <span id="basePrice">₱0</span>
+            </div>
+            <div class="summary-line">
+              <span>Add-ons</span>
+              <span id="addonsPrice">₱0</span>
+            </div>
+            <div class="summary-line summary-total">
+              <span>Total</span>
+              <span id="totalPrice">₱0</span>
+            </div>
+          </div>
+
+          <label for="remarks" style="margin-top:10px;">Remarks / Special Requests (optional)</label>
+          <textarea id="remarks" name="remarks" placeholder="Any notes for the organizers"></textarea>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-primary">
+              <span>Submit Registration</span>
+              <span class="arrow">↗</span>
+            </button>
+          </div>
+
+          <div id="statusMsg" class="status"></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- MERCH SECTION (DISPLAY ONLY) -->
+    <section id="merch" class="section-block">
+      <h2 class="section-title">Merchandise Preview</h2>
+      <p class="section-subtitle">
+        These are the official PIIE–MSC Summit 2026 merchandise options available during registration. Final designs and colours may slightly vary, but pricing remains as listed.
+      </p>
+      <div class="merch-grid">
+        <div class="merch-card">
+          <div class="merch-title">Basic Shirt</div>
+          <div>Classic PIIE–MSC tee in summit colours. Sizes S–XXXL.</div>
+          <div class="price-tag" style="margin-top:4px;">₱199</div>
+        </div>
+        <div class="merch-card">
+          <div class="merch-title">Premium Shirt</div>
+          <div>Higher-quality fabric with premium print and special design.</div>
+          <div class="price-tag" style="margin-top:4px;">₱399</div>
+        </div>
+        <div class="merch-card">
+          <div class="merch-title">Customized Shirt</div>
+          <div>Option for council name or specific identifiers on the shirt.</div>
+          <div class="price-tag" style="margin-top:4px;">₱299</div>
+        </div>
+        <div class="merch-card">
+          <div class="merch-title">Sticker & Cap</div>
+          <div>Vinyl sticker and summit cap for everyday use.</div>
+          <div class="price-tag" style="margin-top:4px;">₱25 / ₱199</div>
+        </div>
+        <div class="merch-card">
+          <div class="merch-title">Handheld Fan</div>
+          <div>Compact summit-branded fan for on-the-go comfort.</div>
+          <div class="price-tag" style="margin-top:4px;">₱80</div>
+        </div>
+        <div class="merch-card">
+          <div class="merch-title">Hoodie</div>
+          <div>Thick, cozy hoodie with glow-in-the-dark summit print.</div>
+          <div class="price-tag" style="margin-top:4px;">₱599</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-block">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-subtitle">
+        For questions, clarifications, or partnership opportunities regarding the PIIE Mindanao Student Council Summit 2026, you may reach out through the following channels:
+      </p>
+      <div class="contact-list">
+        <div><strong>Email:</strong> <a href="mailto:piie.mindanaostudentcouncil@gmail.com" style="color:#a5b4fc;">piie.mindanaostudentcouncil@gmail.com</a></div>
+        <div><strong>Facebook:</strong> <a href="https://www.facebook.com/PIIEMSC/about" target="_blank" style="color:#a5b4fc;">https://www.facebook.com/PIIEMSC/about</a></div>
+        <div><strong>Instagram:</strong> <a href="https://www.instagram.com/piiemsc" target="_blank" style="color:#a5b4fc;">https://www.instagram.com/piiemsc</a></div>
+      </div>
+    </section>
+  </div>
+
+    <script>
+    // NAV active state on click (simple)
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // PRICE CALC -------------------------------------------------
+    const packageRadios = document.querySelectorAll('input[name="package"]');
+    const addonInputs = document.querySelectorAll('.addon-qty');
+    const basePriceSpan = document.getElementById('basePrice');
+    const addonsPriceSpan = document.getElementById('addonsPrice');
+    const totalPriceSpan = document.getElementById('totalPrice');
+
+    function updatePrices() {
+      let basePrice = 0;
+      packageRadios.forEach(r => {
+        if (r.checked) {
+          basePrice = Number(r.dataset.price || 0);
+        }
+      });
+
+      let addonTotal = 0;
+      addonInputs.forEach(input => {
+        const qty = Number(input.value || 0);
+        const unit = Number(input.dataset.price || 0);
+        addonTotal += qty * unit;
+      });
+
+      const total = basePrice + addonTotal;
+      basePriceSpan.textContent = '₱' + basePrice.toLocaleString();
+      addonsPriceSpan.textContent = '₱' + addonTotal.toLocaleString();
+      totalPriceSpan.textContent = '₱' + total.toLocaleString();
+    }
+
+    packageRadios.forEach(r => r.addEventListener('change', updatePrices));
+    addonInputs.forEach(i => i.addEventListener('input', updatePrices));
+
+    // PAYMENT INSTRUCTIONS + PROOF -------------------------------
+    const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+    const instructionsDiv = document.getElementById('paymentInstructions');
+    const proofContainer = document.getElementById('proofContainer');
+    const proofInput = document.getElementById('proofFile');
+
+    function updateInstructions() {
+      let method = '';
+      paymentRadios.forEach(r => { if (r.checked) method = r.value; });
+
+      if (method === 'Bank Transfer (GoTyme)') {
+        instructionsDiv.innerHTML = `
+          <strong>Bank Transfer (GoTyme)</strong><br>
+          Account Name: <em>Mindanao Student Summit</em><br>
+          Bank: GoTyme<br>
+          Account Number: <em>012983034579</em><br>
+          After payment, kindly upload a clear screenshot of your deposit slip below for verification.
+        `;
+        proofContainer.style.display = 'flex';
+      } else if (method === 'GCash') {
+        instructionsDiv.innerHTML = `
+          <strong>GCash</strong><br>
+          GCash Number: <em>09173635183</em><br>
+          Account Name: <em>Mindanao Student Summit</em><br>
+          After payment, upload a screenshot of your GCash receipt below.
+        `;
+        proofContainer.style.display = 'flex';
+      } else if (method === 'On-site Payment') {
+        instructionsDiv.innerHTML = `
+          <strong>On-site Payment</strong><br>
+          You may pay in cash at the registration booth on the day of the event. Please bring your valid school ID.
+        `;
+        proofContainer.style.display = 'none';
+        if (proofInput) proofInput.value = '';
+      } else {
+        instructionsDiv.innerHTML = `
+          <strong>Payment Instructions:</strong><br>
+          Please select a payment method to see specific instructions.
+        `;
+        proofContainer.style.display = 'none';
+        if (proofInput) proofInput.value = '';
+      }
+    }
+
+    paymentRadios.forEach(r => r.addEventListener('change', updateInstructions));
+
+    // REGISTRATION SUBMIT ----------------------------------------
+    const form = document.getElementById('regForm');
+    const statusMsg = document.getElementById('statusMsg');
+
+    // IMPORTANT: replace this with your Apps Script Web App URL (ending in /exec)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyaRgp_5KCrUImbxm8xVN4copScNtPBzVG12DrbL55ygSp313HdLPdBQr5jYprbkRIJDA/exec';
+
+    function buildAddonsSummary() {
+      const parts = [];
+      addonInputs.forEach(input => {
+        const qty = Number(input.value || 0);
+        if (qty > 0) {
+          const label = input.dataset.label;
+          const price = Number(input.dataset.price || 0);
+          parts.push(`${label} x${qty} (₱${(price * qty).toLocaleString()})`);
+        }
+      });
+      return parts.length ? parts.join(', ') : 'None';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusMsg.textContent = 'Submitting registration...';
+      statusMsg.className = 'status';
+
+      // Require proof for Bank / GCash
+      let selectedMethod = '';
+      paymentRadios.forEach(r => { if (r.checked) selectedMethod = r.value; });
+
+      if ((selectedMethod === 'Bank Transfer (GoTyme)' || selectedMethod === 'GCash') &&
+          (!proofInput || !proofInput.files || !proofInput.files.length)) {
+        statusMsg.textContent = 'Please upload proof of payment for Bank Transfer / GCash.';
+        statusMsg.className = 'status error';
+        return;
+      }
+
+      updatePrices();
+
+      const fd = new FormData(form);
+
+      // if "Other" school is chosen, append that
+      const schoolSelect = document.getElementById('school');
+      const otherSchoolInput = document.getElementById('otherSchool');
+      if (schoolSelect.value === 'Other' && otherSchoolInput.value.trim() !== '') {
+        fd.set('school', `Other - ${otherSchoolInput.value.trim()}`);
+      }
+
+      fd.append('basePrice', basePriceSpan.textContent.replace('₱','').replace(/,/g,''));
+      fd.append('addonsPrice', addonsPriceSpan.textContent.replace('₱','').replace(/,/g,''));
+      fd.append('totalPrice', totalPriceSpan.textContent.replace('₱','').replace(/,/g,''));
+      fd.append('addonsSummary', buildAddonsSummary());
+
+      try {
+        const res = await fetch(SCRIPT_URL, { method: 'POST', body: fd });
+        if (res.ok) {
+          statusMsg.textContent = 'Registration submitted successfully. Please check your email for your invoice.';
+          statusMsg.className = 'status success';
+          form.reset();
+          updatePrices();
+          updateInstructions();
+        } else {
+          throw new Error('Response not OK');
+        }
+      } catch (err) {
+        console.error(err);
+        statusMsg.textContent = 'Something went wrong while submitting. Please try again or contact the organizers.';
+        statusMsg.className = 'status error';
+      }
+    });
+
+    // init prices
+    updatePrices();
+    updateInstructions();
+  </script>
+
+</body>
+</html>
